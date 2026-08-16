@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guardian Console — Smart Student Digital Safety Guardian</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="scanline" aria-hidden="true"></div>
+
+<div class="auth-screen" id="loginScreen">
+  <div class="auth-card">
+    <div class="brand auth-brand">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M24 3 L43 11 V23 C43 34 35 42 24 45 C13 42 5 34 5 23 V11 Z" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        <path d="M16 24 L21.5 30 L33 17" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="brand-text">
+        <span class="brand-title">Guardian Console</span>
+        <span class="brand-sub">Digital Safety HQ</span>
+      </div>
+    </div>
+
+    <h1 class="auth-title">Student login</h1>
+    <p class="auth-subtitle">Access your digital safety dashboard.</p>
+
+    <form id="loginForm" class="auth-form">
+      <label class="field-label" for="loginUsername">Username</label>
+      <input id="loginUsername" class="text-input" type="text" placeholder="Enter username" autocomplete="username" required>
+
+      <label class="field-label" for="loginEmail">Email</label>
+      <input id="loginEmail" class="text-input" type="email" placeholder="name@school.edu" autocomplete="email" required>
+
+      <label class="field-label" for="loginPassword">Password</label>
+      <input id="loginPassword" class="text-input" type="password" placeholder="Enter password" autocomplete="current-password" required>
+
+      <button class="primary-btn auth-btn" type="submit">Log in</button>
+    </form>
+
+    <p id="loginMessage" class="auth-message" aria-live="polite"></p>
+  </div>
+</div>
+
+<div class="app-shell" id="appShell">
+
+  <!-- ===== Sidebar ===== -->
+  <aside class="sidebar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M24 3 L43 11 V23 C43 34 35 42 24 45 C13 42 5 34 5 23 V11 Z" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        <path d="M16 24 L21.5 30 L33 17" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="brand-text">
+        <span class="brand-title">Guardian Console</span>
+        <span class="brand-sub">Digital Safety HQ</span>
+      </div>
+    </div>
+
+    <nav class="nav" id="mainNav">
+      <button class="nav-item is-active" data-view="dashboard">
+        <span class="nav-icon">◆</span> Dashboard
+      </button>
+      <button class="nav-item" data-view="password">
+        <span class="nav-icon">◆</span> Password Scan
+      </button>
+      <button class="nav-item" data-view="quiz">
+        <span class="nav-icon">◆</span> Phishing Drill
+      </button>
+      <button class="nav-item" data-view="screentime">
+        <span class="nav-icon">◆</span> Screen Balance
+      </button>
+      <button class="nav-item" data-view="report">
+        <span class="nav-icon">◆</span> Report Incident
+      </button>
+      <button class="nav-item" data-view="tips">
+        <span class="nav-icon">◆</span> Field Guide
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="profile-chip" id="profileChip">
+        <div class="avatar" id="avatarInitial">S</div>
+        <div class="profile-meta">
+          <span class="profile-name" id="profileName">Set up profile</span>
+          <span class="profile-grade" id="profileGrade">Tap to edit</span>
+        </div>
+      </div>
+      <button class="reset-btn" id="resetDataBtn" title="Clear all local data">Reset local data</button>
+      <button class="reset-btn" id="logoutBtn" title="Log out">Log out</button>
+    </div>
+  </aside>
+
+  <!-- ===== Main ===== -->
+  <main class="main">
+
+    <header class="topbar">
+      <div class="topbar-title">
+        <h1 id="viewTitle">Dashboard</h1>
+        <p id="viewSubtitle">Your live safety status, at a glance.</p>
+      </div>
+      <div class="status-pill" id="backendStatus">
+        <span class="pulse-dot"></span> backend.js — connected
+      </div>
+    </header>
+
+    <div class="view-area" id="viewArea">
+
+      <!-- ---------- Dashboard ---------- -->
+      <section class="view is-active" id="view-dashboard">
+        <div class="grid grid-hero">
+
+          <div class="card shield-card">
+            <div class="shield-meter" id="shieldMeter">
+              <svg viewBox="0 0 200 200" class="shield-svg">
+                <circle cx="100" cy="100" r="86" class="shield-track"/>
+                <circle cx="100" cy="100" r="86" class="shield-progress" id="shieldProgress"/>
+              </svg>
+              <div class="shield-readout">
+                <span class="shield-score" id="shieldScore">0</span>
+                <span class="shield-label">SAFETY SCORE</span>
+              </div>
+            </div>
+            <p class="shield-caption" id="shieldCaption">Complete drills below to raise your score.</p>
+          </div>
+
+          <div class="card stat-stack">
+            <div class="stat-row">
+              <div class="stat">
+                <span class="stat-value" id="statQuizzes">0</span>
+                <span class="stat-key">Phishing drills passed</span>
+              </div>
+              <div class="stat">
+                <span class="stat-value" id="statPassword">—</span>
+                <span class="stat-key">Last password grade</span>
+              </div>
+            </div>
+            <div class="stat-row">
+              <div class="stat">
+                <span class="stat-value" id="statScreenToday">0h</span>
+                <span class="stat-key">Screen time today</span>
+              </div>
+              <div class="stat">
+                <span class="stat-value" id="statReports">0</span>
+                <span class="stat-key">Incidents reported</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-two">
+          <div class="card">
+            <h2 class="card-title">Recent activity log</h2>
+            <ul class="log-list" id="activityLog">
+              <li class="log-empty">No activity yet — run a scan to begin.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h2 class="card-title">Today's briefing</h2>
+            <p class="briefing-text" id="briefingText">Loading briefing…</p>
+            <div class="badge-row" id="badgeRow"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- Password Scan ---------- -->
+      <section class="view" id="view-password">
+        <div class="grid grid-two">
+          <div class="card">
+            <h2 class="card-title">Run a password scan</h2>
+            <p class="card-desc">backend.js scores your password locally — nothing ever leaves this device.</p>
+            <label class="field-label" for="pwInput">Password to test</label>
+            <div class="pw-input-row">
+              <input type="password" id="pwInput" class="text-input" placeholder="Type a password…" autocomplete="off">
+              <button class="ghost-btn" id="pwToggle" type="button">Show</button>
+            </div>
+            <button class="primary-btn" id="pwScanBtn">Scan password</button>
+
+            <div class="meter-track">
+              <div class="meter-fill" id="pwMeterFill"></div>
+            </div>
+            <span class="meter-caption" id="pwVerdict">Awaiting input…</span>
+
+            <ul class="checklist" id="pwChecklist"></ul>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">Scan history</h2>
+            <p class="card-desc">The last few checks run on this device.</p>
+            <ul class="history-list" id="pwHistory">
+              <li class="log-empty">No scans yet.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- Phishing Drill ---------- -->
+      <section class="view" id="view-quiz">
+        <div class="card quiz-card">
+          <h2 class="card-title">Spot the phish</h2>
+          <p class="card-desc" id="quizIntro">Real message patterns scammers use on students. Read each one and decide: safe, or suspicious?</p>
+
+          <div id="quizBody"></div>
+
+          <div class="quiz-controls">
+            <span class="quiz-progress" id="quizProgress">Question 1 of 5</span>
+            <button class="primary-btn" id="quizNextBtn">Submit answer</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- Screen Balance ---------- -->
+      <section class="view" id="view-screentime">
+        <div class="grid grid-two">
+          <div class="card">
+            <h2 class="card-title">Log today's screen time</h2>
+            <p class="card-desc">Track by activity so the guardian can flag imbalance, not just total hours.</p>
+
+            <label class="field-label" for="stActivity">Activity</label>
+            <select id="stActivity" class="text-input">
+              <option value="Schoolwork">Schoolwork</option>
+              <option value="Social media">Social media</option>
+              <option value="Gaming">Gaming</option>
+              <option value="Streaming">Streaming</option>
+              <option value="Messaging">Messaging</option>
+            </select>
+
+            <label class="field-label" for="stHours">Hours today</label>
+            <input type="number" id="stHours" class="text-input" min="0" max="16" step="0.25" placeholder="e.g. 1.5">
+
+            <button class="primary-btn" id="stLogBtn">Log time</button>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">Today's breakdown</h2>
+            <div class="bar-chart" id="stChart"></div>
+            <p class="meter-caption" id="stVerdict">Log an activity to see your balance.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- Report Incident ---------- -->
+      <section class="view" id="view-report">
+        <div class="grid grid-two">
+          <div class="card">
+            <h2 class="card-title">Report something that happened online</h2>
+            <p class="card-desc">This stays on your device only. In real life, always also tell a trusted adult or teacher.</p>
+
+            <label class="field-label" for="rpType">What kind of incident?</label>
+            <select id="rpType" class="text-input">
+              <option value="Cyberbullying">Cyberbullying</option>
+              <option value="Suspicious message">Suspicious message / phishing</option>
+              <option value="Stranger contact">Unknown adult contact</option>
+              <option value="Inappropriate content">Inappropriate content</option>
+              <option value="Other">Other</option>
+            </select>
+
+            <label class="field-label" for="rpDetails">What happened?</label>
+            <textarea id="rpDetails" class="text-input textarea" rows="4" placeholder="Describe briefly…"></textarea>
+
+            <button class="primary-btn" id="rpSubmitBtn">Submit report</button>
+            <p class="meter-caption" id="rpStatus"></p>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">Your report tickets</h2>
+            <ul class="ticket-list" id="ticketList">
+              <li class="log-empty">No reports filed.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- Field Guide ---------- -->
+      <section class="view" id="view-tips">
+        <div class="card">
+          <h2 class="card-title">Field guide</h2>
+          <p class="card-desc">Short, practical rules — pulled from backend.js's tip library.</p>
+          <div class="tip-filter" id="tipFilter"></div>
+          <div class="tip-grid" id="tipGrid"></div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<!-- ===== Profile modal ===== -->
+<div class="modal-backdrop" id="profileModal">
+  <div class="modal">
+    <h2 class="card-title">Set up your profile</h2>
+    <p class="card-desc">Stored only in this browser via backend.js.</p>
+    <label class="field-label" for="modalName">First name</label>
+    <input type="text" id="modalName" class="text-input" placeholder="e.g. Priya" maxlength="20">
+    <label class="field-label" for="modalGrade">Grade / year</label>
+    <input type="text" id="modalGrade" class="text-input" placeholder="e.g. Grade 8" maxlength="20">
+    <button class="primary-btn" id="modalSaveBtn">Save profile</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/backend.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
