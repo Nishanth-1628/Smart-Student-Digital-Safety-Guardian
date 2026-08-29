@@ -7,7 +7,7 @@ A Browser-Based Digital Safety & Cyber Awareness Platform for Students
 
 Smart Student Digital Safety Guardian is an interactive browser-based educational platform designed to help students develop safer digital habits through password-strength analysis, phishing awareness exercises, screen-time tracking, incident reporting, and practical cybersecurity guidance.
 
-📌 Overview   
+📌 Overview
 
 Students spend a significant amount of time online for education, communication, entertainment, and social interaction. This creates exposure to common digital threats such as:
 
